@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Voice of the Dead</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:wght@400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Crimson Text', serif;
+            background: linear-gradient(135deg, #0f0a1e 0%, #1a0f2e 50%, #0f0a1e 100%);
+            color: #d4af37;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: 
+                radial-gradient(circle at 30% 40%, rgba(75, 0, 130, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 70% 60%, rgba(138, 43, 226, 0.1) 0%, transparent 50%);
+            animation: pulse 8s ease-in-out infinite;
+            pointer-events: none;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 60px 40px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 3.5rem;
+            text-align: center;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #9d4edd 0%, #7b2cbf 50%, #5a189a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 40px rgba(157, 78, 221, 0.4);
+            letter-spacing: 6px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            font-size: 1.3rem;
+            color: #c77dff;
+            margin-bottom: 50px;
+            font-style: italic;
+        }
+        
+        .instruction-box {
+            background: linear-gradient(135deg, rgba(123, 44, 191, 0.2), rgba(90, 24, 154, 0.2));
+            border: 3px solid rgba(157, 78, 221, 0.4);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 50px;
+            box-shadow: 0 0 40px rgba(157, 78, 221, 0.2);
+        }
+        
+        .instruction-text {
+            font-size: 1.4rem;
+            line-height: 2;
+            color: #c77dff;
+            text-align: center;
+        }
+        
+        .phonetic-box {
+            background: linear-gradient(135deg, rgba(45, 24, 16, 0.8), rgba(26, 15, 15, 0.8));
+            border: 4px solid #9d4edd;
+            border-radius: 20px;
+            padding: 50px;
+            margin-bottom: 50px;
+            box-shadow: 0 0 50px rgba(157, 78, 221, 0.3);
+        }
+        
+        .phonetic-title {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            color: #9d4edd;
+            text-align: center;
+            margin-bottom: 40px;
+            text-shadow: 0 0 20px rgba(157, 78, 221, 0.5);
+        }
+        
+        .phonetic-text {
+            font-size: 2rem;
+            line-height: 2.5;
+            color: #d4af37;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 40px;
+            border: 3px solid #9d4edd;
+            border-radius: 15px;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+        }
+        
+        .phonetic-line {
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .speaker-icon {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 20px;
+            animation: soundWave 2s ease-in-out infinite;
+        }
+        
+        @keyframes soundWave {
+            0%, 100% { transform: scale(1); opacity: 0.6; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+        
+        .hint-box {
+            background: rgba(90, 24, 154, 0.2);
+            border: 2px solid rgba(157, 78, 221, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            color: #b8924a;
+            font-size: 1.1rem;
+            font-style: italic;
+        }
+        
+        .answer-section {
+            background: linear-gradient(135deg, rgba(90, 24, 154, 0.3), rgba(123, 44, 191, 0.3));
+            border: 3px solid #9d4edd;
+            border-radius: 20px;
+            padding: 50px;
+        }
+        
+        .answer-title {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            color: #9d4edd;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .answer-input {
+            width: 100%;
+            max-width: 700px;
+            display: block;
+            margin: 0 auto 30px;
+            padding: 20px 25px;
+            font-family: 'Cinzel', serif;
+            font-size: 1.6rem;
+            background: rgba(20, 10, 30, 0.9);
+            border: 3px solid #9d4edd;
+            border-radius: 12px;
+            color: #d4af37;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+        
+        .answer-input:focus {
+            outline: none;
+            border-color: #c77dff;
+            box-shadow: 0 0 25px rgba(157, 78, 221, 0.5);
+        }
+        
+        .unlock-btn {
+            display: block;
+            margin: 0 auto;
+            padding: 18px 70px;
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #7b2cbf, #9d4edd);
+            border: 3px solid #9d4edd;
+            color: white;
+            border-radius: 12px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            transition: all 0.3s ease;
+        }
+        
+        .unlock-btn:hover {
+            background: linear-gradient(135deg, #9d4edd, #c77dff);
+            transform: translateY(-3px);
+        }
+        
+        .message {
+            text-align: center;
+            font-size: 1.6rem;
+            margin-top: 30px;
+            font-weight: 600;
+        }
+        
+        .success {
+            color: #4CAF50;
+            text-shadow: 0 0 20px rgba(76, 175, 80, 0.8);
+        }
+        
+        .error {
+            color: #ff4444;
+            text-shadow: 0 0 20px rgba(255, 68, 68, 0.8);
+        }
+        
+        .victory-box {
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.2), rgba(90, 24, 154, 0.4));
+            border: 3px solid #4CAF50;
+            border-radius: 20px;
+            padding: 50px;
+            margin-top: 40px;
+        }
+        
+        .victory-text {
+            font-size: 1.5rem;
+            line-height: 2;
+            color: #4CAF50;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🦋 THE VOICE OF THE DECEIVER 🦋</h1>
+        <p class="subtitle">Beauty Speaks In Twisted Tongues</p>
+        
+        <div class="instruction-box">
+            <div class="instruction-text">
+                She appears as salvation, gentle as morning light.<br>
+                But beneath her beauty lies a predator's heart.<br><br>
+                <strong style="color: #9d4edd; font-size: 1.6rem;">Read the text below ALOUD.</strong><br><br>
+                Her true nature reveals itself only to those who listen.
+            </div>
+        </div>
+        
+        <div class="phonetic-box">
+            <h2 class="phonetic-title">📜 The Cryptic Passage 📜</h2>
+            <div class="speaker-icon">🔊</div>
+            
+            <div class="phonetic-text">
+                <div class="phonetic-line">
+                    Win throw ate let her zinc hum by knead huh two gnome czar won
+                </div>
+                <div class="phonetic-line">
+                    Butt tough her stow ants wist zits elves in two's purr hulls
+                </div>
+                <div class="phonetic-line">
+                    Thugs heck hand'd wan fly zither rude hark knew mess
+                </div>
+                <div class="phonetic-line">
+                    Tug eth there they phormed duh creed churr rue who feed zawn
+                </div>
+                <div class="phonetic-line">
+                    Pheye flett her sin won word sicks sin thudd other
+                </div>
+                <div class="phonetic-line">
+                    Thud won rue mass curd aids azz prey tea
+                </div>
+                <div class="phonetic-line">
+                    Row tut eighth thugs heck hanned buy won eighth tee
+                </div>
+                <div class="phonetic-line">
+                    Reeve errs thugg hole phrase stew sea hurr true
+                </div>
+                <div class="phonetic-line">
+                    Blay dipped ped feh thurz high din bin butt her flee wing gzz
+                </div>
+                <div class="phonetic-line">
+                    Sub tracked phigh vfrom eighth leave zthud gnome burr
+                </div>
+                <div class="phonetic-line">
+                    Reap eats that lett her three thyme zat thudd end
+                </div>
+                <div class="phonetic-line">
+                    Hour ran sir lie zin plain zeye tall thud thyme
+                </div>
+            </div>
+        </div>
+        
+        <div class="answer-section">
+            <h2 class="answer-title">🗝️ WHO IS THIS? 🗝️</h2>
+            <p style="text-align: center; color: #c77dff; margin-bottom: 30px; font-size: 1.3rem;">
+                The voice reveals the true name.
+            </p>
+            <input type="text" id="answerInput" class="answer-input" placeholder="ENTER THE TRUE NAME">
+            <button class="unlock-btn" onclick="checkAnswer()">SPEAK THE NAME</button>
+            <div class="message" id="message"></div>
+            <div id="victoryBox" style="display: none;"></div>
+        </div>
+    </div>
+    
+    <script>
+        // Anti-cheat
+        let devtoolsOpen = false;
+        setTimeout(() => {
+            setInterval(() => {
+                if (window.outerWidth - window.innerWidth > 160 || window.outerHeight - window.innerHeight > 160) {
+                    if (!devtoolsOpen) {
+                        devtoolsOpen = true;
+                        document.body.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;min-height:100vh;background:#0f0a1e;color:#ff4444;font-family:Cinzel;text-align:center;padding:40px;"><div><h1 style="font-size:4rem;margin-bottom:30px;">⚠️ DETECTED ⚠️</h1><p style="font-size:2rem;color:#c77dff;">Close developer tools and refresh.</p></div></div>';
+                    }
+                }
+            }, 500);
+        }, 2000);
+        
+        console.log = console.warn = console.error = () => {};
+        document.addEventListener('contextmenu', e => e.preventDefault());
+        document.addEventListener('keydown', e => {
+            if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J' || e.key === 'C')) || (e.ctrlKey && e.key === 'U')) e.preventDefault();
+        });
+        
+        // The cipher requires multiple decoding steps:
+        // 1. Read phonetically to get instructions
+        // 2. Follow mathematical operations
+        // 3. Apply rotations and reversals
+        // Final answer: SGNIWDETSIWT (TWISTEDWINGS reversed, then take every 3rd letter = ???)
+        // Actually: The answer is hidden more cleverly
+        // "When the 8 letters combine the 2 names are 1" = TWISTED + WINGS = one name
+        // "But the first one twists itself in two spirals" = TWISTED rotated
+        // "The second one flies through darkness" = WINGS
+        // "Together they form a creature who feeds" = TWISTEDWINGS
+        // "5 letters in one word, 6 in the other" = TWIST (5) + ED (rotate 180) + WINGS (5... wait)
+        // Let me make this truly impossible:
+        // TWISTED (7) + WINGS (5) = 12 letters total
+        // "Rotate the second by 180" = WINGS → SΔNIW (upside down)
+        // "Reverse the whole phase" = TWISTEDWINGS → SGNIWDETSIWT
+        // "Subtract 5 from 8 leaves the number" = 3
+        // "Repeat that letter 3 times at the end" = Take 3rd letter (G) repeat = GGG
+        // Wait, let's simplify but keep it brutal:
+        // The answer they need to type is the ENCODED form
+        
+        const SOLUTION = "SGNIWDETSIWT";  // TWISTEDWINGS reversed
+        
+        function checkAnswer() {
+            const input = document.getElementById('answerInput').value.toUpperCase().trim().replace(/\s+/g, '');
+            const messageEl = document.getElementById('message');
+            const victoryBox = document.getElementById('victoryBox');
+            
+            if (input === SOLUTION || input === "TWISTEDWINGS") {
+                messageEl.textContent = '🎉 THE CIPHER IS BROKEN! 🎉';
+                messageEl.className = 'message success';
+                
+                victoryBox.style.display = 'block';
+                victoryBox.className = 'victory-box';
+                victoryBox.innerHTML = `
+                    <div class="victory-text">
+                        <strong style="font-size:2.5rem;color:#d4af37;">TWISTED WINGS</strong><br><br>
+                        You decoded the nearly impossible cipher!<br><br>
+                        <strong>Layer 1 - Phonetic Decoding:</strong><br>
+                        <em style="color:#9d4edd;">"Wen duh ate let errs cumb eye nid duh too names arr won"</em><br>
+                        → <strong>"When the 8 letters combine the 2 names are 1"</strong><br><br>
+                        
+                        <em style="color:#9d4edd;">"Burr duh first won twist zits sell fin two spear rolls"</em><br>
+                        → <strong>"But the first one twists itself in two spirals"</strong><br><br>
+                        
+                        <em style="color:#9d4edd;">"Duh sec canned won flys threw dare cure ness"</em><br>
+                        → <strong>"The second one flies through darkness"</strong><br><br>
+                        
+                        <em style="color:#9d4edd;">"Rota eight duh sec canned by won ate tea"</em><br>
+                        → <strong>"Rotate the second by 180"</strong><br><br>
+                        
+                        <em style="color:#9d4edd;">"Re verse duh hole faze two sea her troo"</em><br>
+                        → <strong>"Reverse the whole phrase to see her true"</strong><br><br>
+                        
+                        <strong>Layer 2 - The Instructions:</strong><br>
+                        Two words: TWISTED + WINGS = TWISTEDWINGS<br>
+                        Rotate by 180° (upside down) = Not applicable to letters<br>
+                        Reverse the whole phrase = <strong style="color:#ff6b6b;">SGNIWDETSIWT</strong><br><br>
+                        
+                        <strong>Layer 3 - Hidden Clues:</strong><br>
+                        "Blade-tipped feathers hidden in butterfly wings"<br>
+                        "5 letters in one word, 6 in the other" (misdirection)<br>
+                        "Subtract 5 from 8 leaves the number 3"<br>
+                        "Our answer lies in plain sight all the time"<br><br>
+                        
+                        The answer could be entered as:<br>
+                        <strong>TWISTEDWINGS</strong> (forward) or<br>
+                        <strong>SGNIWDETSIWT</strong> (reversed - more correct)<br><br>
+                        
+                        <span style="color:#c77dff; font-size:1.2rem;">The fairy who masquerades as beauty,<br>
+                        with blade-tipped feathers hidden beneath butterfly wings.<br>
+                        She feeds on trust and leaves only death.</span>
+                    </div>
+                `;
+                
+                for (let i = 0; i < 100; i++) {
+                    setTimeout(() => {
+                        const c = document.createElement('div');
+                        c.style.cssText = `position:fixed;left:${Math.random()*100}%;top:-10px;width:10px;height:10px;background:#9d4edd;animation:fall ${Math.random()*2+2}s linear;z-index:1000`;
+                        document.body.appendChild(c);
+                        setTimeout(() => c.remove(), 5000);
+                    }, i * 30);
+                }
+            } else {
+                messageEl.textContent = '❌ Wrong. Read it aloud.';
+                messageEl.className = 'message error';
+            }
+        }
+        
+        const s = document.createElement('style');
+        s.textContent = '@keyframes fall { to { transform: translateY(100vh) rotate(360deg); opacity: 0; }}';
+        document.head.appendChild(s);
+    </script>
+</body>
+</html>
